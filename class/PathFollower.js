@@ -7,13 +7,12 @@
  */
 export default class PathFollower {
 
-  constructor({ circle, terrain, geometry, tweens, cell, speed = 0.15, onArrival = () => {} }) {
+  constructor({ circle, terrain, geometry, tweens, cell, speed = 0.15 }) {
     this.circle = circle;
     this.terrain = terrain;
     this.geometry = geometry;
     this.tweens = tweens;
     this.speed = speed;          // pixels par milliseconde
-    this.onArrival = onArrival;  // appelé quand le cercle atteint la destination
     this.currentTween = null;    // une seule tween de déplacement à la fois
     this.placeAt(cell);
   }
@@ -47,7 +46,6 @@ export default class PathFollower {
     const next = this.terrain.getNextCell(this.cell);
     if (next === false) {          // arrivé : plus de cellule suivante
       this.currentTween = null;
-      this.onArrival();
       return;
     }
 

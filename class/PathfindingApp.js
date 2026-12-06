@@ -16,7 +16,7 @@ import PointerCellInput from './PointerCellInput.js';
  */
 export default class PathfindingApp {
 
-  constructor({ canvas, cellSize = 20, onStatus = () => {} }) {
+  constructor({ canvas, cellSize = 20 }) {
     this.ctx = canvas.getContext('2d');
     this.geometry = new GridGeometry(cellSize);
     this.generator = new CaveGenerator();
@@ -27,7 +27,6 @@ export default class PathfindingApp {
       radius: cellSize * 0.3,
       color: '#ff7f11',
     });
-    this.onStatus = onStatus;
 
     this.newTerrain();
 
@@ -55,10 +54,8 @@ export default class PathfindingApp {
       geometry: this.geometry,
       tweens: this.tweens,
       cell: this.terrain.getRandomWalkableCell(),
-      onArrival: () => this.onStatus('Arrivé !'),
     });
     this.marker.clear();
-    this.onStatus('Touchez une case libre');
   }
 
   selectDestination(cell) {
@@ -67,19 +64,14 @@ export default class PathfindingApp {
 
     this.terrain.flowFieldTo(cell.row, cell.col);
 
-    if (this.follower.isAt(cell)) {
+    if (this.follower.isAt(cell)) {             // déjà sur place : rien à faire
       this.marker.set(cell, true);
-      this.onStatus('Déjà à destination');
       return;
     }
 
     const reachable = this.terrain.getNextCell(this.follower.cell) !== false;
-    this.marker.set(cell, reachable);
-    if (!reachable) {
-      this.onStatus('Destination inaccessible');
-      return;
-    }
-    this.onStatus('En route…');
+    this.marker.set(cell, reachable);            // anneau, ou croix rouge si inaccessible
+    if (!reachable) return;
     this.follower.start();
   }
 
