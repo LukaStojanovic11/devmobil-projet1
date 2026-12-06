@@ -2,14 +2,12 @@ import PathfindingApp from './class/PathfindingApp.js';
 
 /* Interface HTML */
 const canvas = document.querySelector('canvas');
-const status = document.querySelector('#status');
 const newTerrainButton = document.querySelector('#new-terrain');
 
 /* Application */
 const app = new PathfindingApp({
   canvas,
   cellSize: 20,
-  onStatus: message => { status.textContent = message; },
 });
 
 /* Personnalisation : bouton « Nouveau terrain » */
