@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Projet 1 – Recherche de chemin</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    canvas {
+      display: block;
+      width: 100dvw;
+      height: 100dvh;
+      touch-action: none; /* pas de scroll/zoom du navigateur sur le canvas */
+      background: #111;
+    }
+    .panel {
+      position: fixed;
+      inset: auto auto 1rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: calc(100% - 2rem);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      background: rgb(17 17 17 / 85%);
+      color: #eee;
+      font: 0.95rem/1.3 system-ui, sans-serif;
+    }
+    .panel button {
+      padding: 0.4rem 0.7rem;
+      border: 1px solid #555;
+      border-radius: 0.3rem;
+      background: #222;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+  <script src="lib/mainloop.min.js"></script>
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <canvas></canvas>
+  <div class="panel">
+    <button type="button" id="new-terrain">Nouveau terrain</button>
+    <span id="status" aria-live="polite"></span>
+  </div>
+</body>
+</html>
